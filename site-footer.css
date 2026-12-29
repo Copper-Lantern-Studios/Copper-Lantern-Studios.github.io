@@ -1,0 +1,35 @@
+/* Shared navigation for every public Copper Lantern Studios page. */
+.site-footer {
+    box-sizing: border-box;
+    width: min(1060px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: 1.25rem 0 2rem;
+    border-top: 1px solid #2b1a10;
+    color: #a89586;
+    font-family: Georgia, serif;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-align: center;
+}
+.site-footer .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 1.25rem;
+    margin: 0;
+}
+.site-footer .footer-links a {
+    color: #a89586;
+    text-decoration: none;
+    margin: 0;
+    padding: 0.35rem 0;
+}
+.site-footer .footer-links a:hover,
+.site-footer .footer-links a[aria-current="page"] {
+    color: #d18a55;
+}
+.site-footer .footer-links a:focus-visible {
+    outline: 2px solid #f3e7dc;
+    outline-offset: 3px;
+}

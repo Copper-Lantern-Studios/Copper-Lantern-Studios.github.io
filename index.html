@@ -86,23 +86,6 @@
             background: rgba(171, 80, 28, 0.12);
         }
 
-        footer {
-            text-align: center;
-            padding: 1.25rem;
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
-
-        footer a {
-            color: var(--muted);
-            text-decoration: none;
-            margin: 0 0.4rem;
-        }
-
-        footer a:hover {
-            color: var(--copper);
-        }
-
         @keyframes fadeIn {
             from {
                 opacity: 0;
@@ -114,6 +97,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/site-footer.css">
 </head>
 <body>
     <main>
@@ -128,15 +112,15 @@
         </div>
     </main>
 
-    <footer>
-        <a href="/support/">Support</a>
-        |
-        <a href="/lantern-trace/">Lantern Trace</a> |
-        <a href="/lantern-canvas/">Lantern Canvas</a>
-        |
-        <a href="/little-lanterns/">Little Lanterns</a>
-        |
-        <a href="/privacy/">Privacy</a>
+    <footer class="site-footer">
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a href="/" aria-current="page">Home</a>
+            <a href="/lantern-trace/">Lantern Trace</a>
+            <a href="/lantern-canvas/">Lantern Canvas</a>
+            <a href="/little-lanterns/">Little Lanterns</a>
+            <a href="/support/">Support</a>
+            <a href="/privacy/">Privacy</a>
+        </nav>
     </footer>
 </body>
 </html>

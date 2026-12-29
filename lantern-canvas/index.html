@@ -58,7 +58,7 @@
             line-height: 1.7;
         }
 
-        header, main, footer {
+        header, main {
             width: min(860px, calc(100% - 2rem));
             margin: 0 auto;
         }
@@ -132,22 +132,8 @@
             background: rgba(255, 255, 255, 0.02);
         }
 
-        footer {
-            color: var(--muted);
-            padding: 0 0 2rem;
-            font-size: 0.9rem;
-        }
-
-        footer a {
-            color: var(--muted);
-            text-decoration: none;
-            margin-right: 0.75rem;
-        }
-
-        footer a:hover {
-            color: var(--copper);
-        }
     </style>
+    <link rel="stylesheet" href="/site-footer.css">
 </head>
 <body>
     <header>
@@ -202,11 +188,15 @@
         </section>
     </main>
 
-    <footer>
-        <a href="/lantern-trace/">Lantern Trace</a>
-        <a href="/">Home</a>
-        <a href="/support/">Support</a>
-        <a href="/privacy/">Privacy</a>
+    <footer class="site-footer">
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a href="/">Home</a>
+            <a href="/lantern-trace/">Lantern Trace</a>
+            <a href="/lantern-canvas/" aria-current="page">Lantern Canvas</a>
+            <a href="/little-lanterns/">Little Lanterns</a>
+            <a href="/support/">Support</a>
+            <a href="/privacy/">Privacy</a>
+        </nav>
     </footer>
 </body>
 </html>
