@@ -21,78 +21,106 @@
       --background: #030405;
       --panel: #0b0d0f;
       --copper: #ab501c;
+      --heading: #d18a55;
       --text: #f3e7dc;
       --muted: #a89586;
       --border: #2b1a10;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: radial-gradient(ellipse at top, rgba(171,80,28,.18), transparent 40rem), var(--background);
-      color: var(--text);
-      font-family: Georgia, serif;
-      line-height: 1.6;
-    }
-    header, main, footer { width: min(1080px, calc(100% - 2.5rem)); margin: 0 auto; }
-    header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem; padding: 1.5rem 0; border-bottom: 1px solid var(--border); }
-    .brand { display: inline-flex; align-items: center; gap: .7rem; font-size: .83rem; text-transform: uppercase; letter-spacing: .16em; color: var(--text); }
-    .brand img { width: 30px; height: 30px; }
-    a { color: var(--text); text-underline-offset: .22em; }
+    body { margin: 0; background: radial-gradient(ellipse at top, rgba(171,80,28,.18), transparent 45rem), var(--background); color: var(--text); font-family: Georgia, serif; line-height: 1.6; }
+    header, main, footer { width: min(1060px, calc(100% - 2rem)); margin: 0 auto; }
+    header { padding: 1.15rem 0 .8rem; display: flex; align-items: center; }
+    .brand { display: inline-flex; align-items: center; gap: .75rem; color: var(--heading); text-transform: uppercase; letter-spacing: .25em; font-size: .85rem; text-decoration: none; }
+    .brand img { width: 80px; height: 80px; object-fit: contain; border-radius: .35rem; }
+    a { color: var(--heading); text-underline-offset: .22em; }
     a:focus-visible { outline: 2px solid var(--text); outline-offset: 5px; }
-    header a, footer a { text-decoration: none; }
-    header .back, footer a { color: var(--muted); font-size: .9rem; }
-    header a:hover, footer a:hover { text-decoration: underline; color: var(--text); }
-    .hero { text-align: center; padding: clamp(2.5rem, 7vw, 5rem) .5rem 2rem; }
-    .eyebrow { color: var(--muted); letter-spacing: .19em; text-transform: uppercase; font-size: .78rem; }
-    h1 { font-size: clamp(3rem, 8vw, 5.4rem); font-weight: 400; line-height: 1.03; letter-spacing: -.045em; margin: .5rem 0 .8rem; }
-    .headline { font-size: clamp(1.45rem, 3.2vw, 2.1rem); line-height: 1.2; margin: 0 0 .75rem; font-weight: 400; }
-    .intro { max-width: 620px; margin: 0 auto; color: var(--muted); font-size: 1.1rem; }
+    main { display: grid; gap: 1.3rem; margin-bottom: 2rem; }
+    .hero, .content { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: clamp(1.15rem, 3vw, 2.5rem); }
+    .hero { text-align: center; }
+    .eyebrow { color: var(--heading); letter-spacing: .2em; text-transform: uppercase; font-size: .8rem; margin-bottom: .6rem; }
+    h1, h2, h3 { color: var(--heading); font-weight: 400; line-height: 1.2; margin: 0 0 .6rem; }
+    h1 { font-size: clamp(2.8rem, 7vw, 4.8rem); letter-spacing: -.04em; margin: 0 0 .55rem; }
+    .headline { color: var(--heading); font-size: clamp(1.4rem, 3vw, 2rem); }
+    h2 { font-size: clamp(1.45rem, 3vw, 1.9rem); }
+    h3 { font-size: 1.22rem; }
+    p { margin: 0; }
+    .intro { max-width: 640px; margin: 0 auto 1.5rem; color: var(--text); font-size: 1.08rem; }
     figure { margin: 0; }
-    figure img { display: block; width: 100%; height: auto; border-radius: .7rem; border: 1px solid var(--border); }
-    figcaption { text-align: center; color: var(--muted); font-size: .8rem; margin-top: .5rem; }
-    .options { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; margin-top: 2rem; }
-    .option { border-top: 2px solid var(--copper); background: var(--panel); padding: 1.6rem; border-radius: 0 0 .7rem .7rem; }
-    h2 { font-size: clamp(1.3rem, 3vw, 1.7rem); font-weight: 400; line-height: 1.2; margin: 0 0 .65rem; }
-    .option p { color: var(--muted); margin: 0; }
-    .closing { text-align: center; margin: 2.8rem auto 3rem; max-width: 650px; }
-    .closing p { margin: 0; color: var(--muted); }
-    footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .8rem; border-top: 1px solid var(--border); padding: 1.25rem 0 2rem; color: var(--muted); font-size: .85rem; }
-    footer nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
-    @media (max-width: 600px) {
-      header, main, footer { width: calc(100% - 2rem); }
-      .options { grid-template-columns: 1fr; }
-      .option { padding: 1.25rem; }
-      .brand { font-size: .72rem; letter-spacing: .11em; }
-      header { padding: 1rem 0; }
-      .hero { padding: 2.7rem 0 1.5rem; }
-    }
+    .comparison { aspect-ratio: 2.35; overflow: hidden; border-radius: 12px; border: 1px solid var(--border); }
+    .comparison img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center bottom; }
+    figcaption { color: var(--muted); font-size: .8rem; margin-top: .45rem; text-align: center; }
+    .options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.1rem; }
+    .option { background: rgba(255,255,255,.02); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; }
+    .option p, .option-desc { color: var(--muted); }
+    .kit { display: grid; grid-template-columns: 1.05fr 1fr; gap: 1.8rem; align-items: center; }
+    .kit img { display: block; width: 100%; height: auto; border-radius: 12px; }
+    .kit p + p { margin-top: .8rem; }
+    .gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.15rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+    .gallery li { border: 1px solid var(--border); background: rgba(255,255,255,.02); border-radius: 12px; overflow: hidden; }
+    .thumb { display: block; aspect-ratio: 1; width: 100%; background-image: url('lighting-ideas.webp'); background-repeat: no-repeat; background-size: 300% 200%; }
+    .building { background-position: 0% 0%; } .vehicle { background-position: 50% 0%; } .traffic { background-position: 100% 0%; } .fire { background-position: 0% 100%; } .welding { background-position: 50% 100%; } .tv { background-position: 100% 100%; }
+    .gallery-copy { padding: .95rem 1rem 1.1rem; }
+    .gallery-copy p { color: var(--muted); font-size: .94rem; }
+    .closing { text-align: center; padding: 1.8rem 1rem; }
+    .closing p { color: var(--muted); max-width: 620px; margin: auto; }
+    footer { color: var(--muted); padding: 0 0 2rem; font-size: .9rem; }
+    footer a { color: var(--muted); text-decoration: none; margin-right: .75rem; }
+    footer a:hover { color: var(--heading); }
+    @media (max-width: 760px) { .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); } .kit { grid-template-columns: 1fr; gap: 1.2rem; } }
+    @media (max-width: 480px) { .options { grid-template-columns: 1fr; } .gallery { grid-template-columns: 1fr; } .brand { font-size: .75rem; letter-spacing: .13em; } .brand img { width: 64px; height: 64px; } }
   </style>
 </head>
 <body>
   <header>
-    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="30" height="30">Copper Lantern Studios</a>
-    <a class="back" href="/">Studio home</a>
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="80" height="80">Copper Lantern Studios</a>
   </header>
   <main>
     <section class="hero">
       <div class="eyebrow">Miniature lighting system</div>
       <h1>Little Lanterns</h1>
       <h2 class="headline">Bring your miniature world to life.</h2>
-      <p class="intro">From a single glowing window to an entire model railway at dusk, Little Lanterns is designed to make beautiful lighting part of the joy of model building.</p>
+      <p class="intro">From a single glowing window to an entire model railway at dusk, Little Lanterns is designed to make lighting part of the joy of model building.</p>
+      <figure>
+        <div class="comparison"><img src="village-lighting.webp" alt="Illustrated comparison of a miniature village in daylight and at dusk, with glowing windows, street lamps and a lit train." width="1600" height="800" fetchpriority="high"></div>
+        <figcaption>Concept illustration of the lighting possibilities.</figcaption>
+      </figure>
     </section>
-    <figure>
-      <img src="village-lighting.webp" alt="Illustrated comparison of a miniature village in daylight and at dusk, with glowing windows, street lamps and a lit train." width="1600" height="800" fetchpriority="high">
-      <figcaption>Concept illustration of the lighting possibilities.</figcaption>
-    </figure>
-    <section class="options" aria-label="Two ways to enjoy Little Lanterns">
-      <article class="option">
-        <h2>Just plug in and enjoy.</h2>
-        <p>Designed for model builders who just want to build. Connect your lights, choose ready-made effects and let your scene come alive. No programming knowledge needed.</p>
-      </article>
-      <article class="option">
-        <h2>Or make it entirely your own.</h2>
-        <p>For the creative tinkerer, the vision is a fully programmable system: control individual lights, create custom sequences and design your own little world.</p>
-      </article>
+    <section class="content" aria-label="Two ways to enjoy Little Lanterns">
+      <div class="options">
+        <article class="option">
+          <h2>Just plug in and enjoy.</h2>
+          <p>Connect pre-wired miniature lights and choose ready-made effects. No programming knowledge needed. Spend your time building models, not learning electronics.</p>
+        </article>
+        <article class="option">
+          <h2>Or make it entirely your own.</h2>
+          <p>For creative tinkerers, we're designing a fully programmable system: adjust individual lights, create custom animations and set the timing of entire scenes.</p>
+        </article>
+      </div>
+    </section>
+    <section class="content">
+      <h2>Lighting ideas for every scene</h2>
+      <p class="option-desc">A few of the effects we're exploring, from subtle interior lighting to miniature animated scenes.</p>
+      <ul class="gallery">
+        <li><span class="thumb building" role="img" aria-label="Miniature building with warmly illuminated windows"></span><div class="gallery-copy"><h3>Building lighting</h3><p>Give homes, shops and stations a warm, welcoming glow.</p></div></li>
+        <li><span class="thumb vehicle" role="img" aria-label="Military-style model truck with glowing headlights"></span><div class="gallery-copy"><h3>Vehicle lighting</h3><p>Headlights, tail lights and beacons for cars, trucks and military dioramas.</p></div></li>
+        <li><span class="thumb traffic" role="img" aria-label="Model street with illuminated traffic signals"></span><div class="gallery-copy"><h3>Traffic lights</h3><p>Bring miniature streets and intersections to life with timed signals.</p></div></li>
+        <li><span class="thumb fire" role="img" aria-label="Model campsite with a softly glowing campfire"></span><div class="gallery-copy"><h3>Campfire</h3><p>A tiny amber LED beneath model embers creates a gentle flicker — no real flame.</p></div></li>
+        <li><span class="thumb welding" role="img" aria-label="Miniature welding workshop with blue-white arc glow"></span><div class="gallery-copy"><h3>Welding shop</h3><p>A small blue-white LED flashes at the workbench to suggest a welding arc — no sparks.</p></div></li>
+        <li><span class="thumb tv" role="img" aria-label="Miniature living room with a glowing television"></span><div class="gallery-copy"><h3>Television</h3><p>A changing blue glow behind a miniature television screen, without a real display.</p></div></li>
+      </ul>
+      <p style="color:var(--muted);font-size:.8rem;margin-top:1rem">Concept images of achievable LED lighting effects, not photographs of finished products. Effects and kit contents are still in development.</p>
+    </section>
+    <section class="content kit">
+      <figure>
+        <img src="kit-concept.webp" width="1000" height="667" alt="Early Little Lanterns Diorama Lighting Kit packaging concept featuring an illuminated military diorama" loading="lazy">
+        <figcaption>Early packaging concept — final artwork and contents may change.</figcaption>
+      </figure>
+      <div>
+        <div class="eyebrow">Diorama lighting kit</div>
+        <h2>Start small. Build something wonderful.</h2>
+        <p>We're developing a starter kit with a lighting controller, miniature lights and simple connections, designed to grow with your models.</p>
+        <p class="option-desc">Begin with a single scene, then add more lights and effects as your miniature world expands.</p>
+      </div>
     </section>
     <section class="closing">
       <h2>Small lights. Big possibilities.</h2>
@@ -100,8 +128,10 @@
     </section>
   </main>
   <footer>
-    <span>Copper Lantern Studios</span>
-    <nav aria-label="Site links"><a href="/">Home</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav>
+    <a href="/">Home</a>
+    <a href="/support/">Support</a>
+    <a href="/privacy/">Privacy</a>
   </footer>
 </body>
 </html>
+
