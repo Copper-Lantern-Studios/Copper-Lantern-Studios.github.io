@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lantern Trace | Copper Lantern Studios</title>
+    <meta name="description" content="Lantern Trace is Copper Lantern’s industrial PLC data recorder and diagnostics platform, with Beckhoff, Siemens, and Allen-Bradley support.">
+    <meta name="keywords" content="Lantern Trace, PLC data recorder, industrial diagnostics, Beckhoff, Siemens, Allen-Bradley">
+    <link rel="canonical" href="https://copperlanternstudios.com/lantern-trace/">
+	
+	<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<link rel="shortcut icon" href="/favicon.ico" />
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+	<link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:title" content="Lantern Trace | Copper Lantern Studios">
+    <meta property="og:description" content="Industrial PLC data recording and diagnostics for investigating machine behavior and intermittent faults.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://copperlanternstudios.com/lantern-trace/">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Lantern Trace",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Windows",
+        "author": {
+            "@type": "Organization",
+            "name": "Copper Lantern Studios"
+        },
+        "description": "Industrial PLC data recording and diagnostics for investigating machine behavior and intermittent faults."
+    }
+    </script>
+    <style>
+        :root {
+            --background: #030405;
+            --panel: #0b0d0f;
+            --copper: #ab501c;
+            --text: #f3e7dc;
+            --muted: #a89586;
+            --border: #2b1a10;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background:
+                radial-gradient(circle at top, rgba(171, 80, 28, 0.18), transparent 35%),
+                var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            font-family: Georgia, serif;
+            line-height: 1.7;
+        }
+
+        header, main, footer {
+            width: min(860px, calc(100% - 2rem));
+            margin: 0 auto;
+        }
+
+        header {
+            padding: 2rem 0 1rem;
+        }
+
+        .brand {
+            color: var(--copper);
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            font-size: 0.85rem;
+            text-decoration: none;
+        }
+
+        main {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero,
+        section {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 2rem;
+        }
+
+        .eyebrow {
+            color: var(--copper);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 0.8rem;
+            margin-bottom: 0.75rem;
+        }
+
+        h1, h2 {
+            line-height: 1.15;
+            margin: 0 0 1rem;
+        }
+
+        h2 {
+            color: var(--copper);
+        }
+
+        p {
+            margin: 0 0 1rem;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 1.25rem;
+        }
+
+        a {
+            color: var(--copper);
+        }
+
+        nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+        a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+        @media (max-width: 540px) { .hero, section { padding: 1.25rem; } .grid { grid-template-columns: 1fr; } }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .card {
+            padding: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        footer {
+            color: var(--muted);
+            padding: 0 0 2rem;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--muted);
+            text-decoration: none;
+            margin-right: 0.75rem;
+        }
+
+        footer a:hover {
+            color: var(--copper);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="brand" href="/">Copper Lantern Studios</a>
+        <nav aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/lantern-canvas/">Lantern Canvas</a>
+            <a href="/lantern-trace/" aria-current="page">Lantern Trace</a>
+            <a href="/support/">Support</a>
+        </nav>
+    </header>
+    <main>
+        <section class="hero" aria-labelledby="trace-title">
+            <div class="eyebrow">Industrial recording &amp; diagnostics</div>
+            <h1 id="trace-title">Lantern Trace</h1>
+            <p><strong>Record what happened. Understand why.</strong></p>
+            <p>Lantern Trace is Copper Lantern’s industrial PLC data recorder and diagnostics platform. It captures selected machine signals so automation engineers, machine builders, and maintenance teams can investigate faults, understand machine behavior, and troubleshoot intermittent problems.</p>
+            <p>Connect to Beckhoff, Siemens, and Allen-Bradley systems, record the signals that matter, and review the sequence of events in a shared diagnostic workflow.</p>
+            <a href="mailto:support@copperlanternstudios.com?subject=Lantern%20Trace%20pilot%20inquiry">Discuss a pilot installation</a>
+        </section>
+        <section>
+            <h2>From machine signals to evidence</h2>
+            <div class="grid">
+                <div class="card"><p><strong>Capture</strong></p><p>Select PLC variables and record their changes. Use interactive captures for an investigation or the separate Windows Recorder service for unattended recording.</p></div>
+                <div class="card"><p><strong>Review</strong></p><p>Inspect recorded signal traces and timestamps, compare state changes, and reconstruct the sequence around a machine fault.</p></div>
+                <div class="card"><p><strong>Investigate</strong></p><p>Save and reopen captures to revisit an incident and share evidence with the engineers responsible for the machine.</p></div>
+            </div>
+        </section>
+        <section>
+            <h2>Supported PLC platforms</h2>
+            <div class="grid">
+                <div class="card"><p><strong>Beckhoff</strong></p><p>Connect to TwinCAT through ADS, browse variables, and capture selected signals using change notifications.</p></div>
+                <div class="card"><p><strong>Siemens</strong></p><p>Discover SIMATIC S7 controllers and poll configured Boolean bit addresses. Signal access depends on the controller configuration, address selection, and access settings.</p></div>
+                <div class="card"><p><strong>Allen-Bradley</strong></p><p>Connect to CompactLogix and ControlLogix systems through the Logix driver, browse tags, and record selected signals using polling and change detection.</p></div>
+            </div>
+            <p>Controller access, supported data types, and capture rates vary by driver and configuration. Polled data does not guarantee PLC scan-level timing or capture of every transition. We can review your controller and diagnostic requirements as part of a pilot.</p>
+        </section>
+        <section>
+            <h2>Recording beyond an engineering session</h2>
+            <p>The separate Lantern Trace Recorder runs as a Windows service, storing signal history and recording diagnostics locally. Configure the connection and signal selection in Trace, send them to the Recorder, and manage recording activity from the recorder rack.</p>
+            <p>Recorder availability and connection history help distinguish a quiet machine from a period when data was unavailable.</p>
+        </section>
+        <section>
+            <h2>Built for intermittent problems</h2>
+            <p>A machine can return to normal before an engineer reaches it. Trace preserves recorded signal changes so your team can examine the incident afterward, follow interlocks and sequence states, and compare the evidence with expected behavior.</p>
+        </section>
+        <section>
+            <h2>Bring your machine into focus</h2>
+            <p>Interested in a pilot installation or a technical discussion? Tell us your PLC platform, controller model, and the problem you want to investigate.</p>
+            <p><a href="mailto:support@copperlanternstudios.com?subject=Lantern%20Trace%20inquiry">support@copperlanternstudios.com</a></p>
+        </section>
+    </main>
+    <footer>
+        <a href="/">Home</a>
+        <a href="/lantern-canvas/">Lantern Canvas</a>
+        <a href="/lantern-trace/" aria-current="page">Lantern Trace</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+    </footer>
+</body>
+</html>
