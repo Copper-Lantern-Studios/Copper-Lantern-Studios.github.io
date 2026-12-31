@@ -1,0 +1,118 @@
+/* Shared product and document page styling, matched to Lantern Trace. */
+:root {
+    color-scheme: dark;
+    --bg: #030405;
+    --panel: #101214;
+    --line: #32271f;
+    --copper: #e4a46f;
+    --strong: #f4e9dc;
+    --muted: #b8aaa0;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--strong);
+    background: radial-gradient(ellipse at 20% 0%, #21150e 0%, var(--bg) 35rem);
+    font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+header, main { width: min(1160px, calc(100% - 3rem)); margin: auto; }
+header { padding: 1.7rem 0 0; }
+.brand {
+    color: var(--copper);
+    text-transform: uppercase;
+    letter-spacing: .23em;
+    font: 600 .76rem/1.5 system-ui, sans-serif;
+    text-decoration: none;
+}
+h1, h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    line-height: 1.13;
+    letter-spacing: -.025em;
+    color: var(--strong);
+}
+h1 { font-size: clamp(2.65rem, 6vw, 5rem); margin: 0 0 1.2rem; }
+h2 { font-size: clamp(1.8rem, 3.7vw, 2.8rem); margin: 0 0 1rem; }
+p { margin: 0 0 1rem; color: var(--muted); }
+strong { color: var(--strong); font-weight: 650; }
+a { color: var(--copper); text-underline-offset: .2em; overflow-wrap: anywhere; }
+a:hover { color: #f6b985; }
+a:focus-visible { outline: 2px solid var(--strong); outline-offset: 5px; }
+ul { margin: 0 0 1.2rem; padding-left: 1.35rem; color: var(--muted); }
+li + li { margin-top: .3rem; }
+li::marker { color: var(--copper); }
+
+/* Product overview uses the same full-width sections and feature cards as Trace. */
+.product-page main { padding-bottom: 2rem; }
+.product-page .hero {
+    padding: clamp(3rem, 8vw, 6.5rem) 0 3rem;
+}
+.product-page .eyebrow {
+    color: var(--copper);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 1.1rem;
+}
+.product-page .hero p { font-size: 1.08rem; max-width: 68ch; }
+.product-page main section:not(.hero) {
+    border-top: 1px solid var(--line);
+    padding: clamp(2rem, 5vw, 3.6rem) 0;
+}
+.product-page main section > p { max-width: 75ch; }
+.product-page main section p:last-child { margin-bottom: 0; }
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.75rem;
+}
+.card {
+    min-width: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: clamp(1.25rem, 3vw, 1.8rem);
+}
+.card p { font-size: .94rem; }
+.card p:first-child { margin-bottom: .65rem; }
+.card p:first-child strong { color: var(--copper); font-size: 1.1rem; }
+
+/* Support and policy pages keep a comfortable reading width. */
+.document-page main {
+    max-width: 760px;
+    margin: clamp(2.75rem, 6vw, 5rem) auto 3rem;
+}
+.document-page h1 { font-size: clamp(2.65rem, 6vw, 4.15rem); }
+.document-page h2 {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+}
+.document-page .contact {
+    margin: 1.2rem 0;
+    font-size: 1.05rem;
+    padding: .85rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--copper);
+    border-radius: 6px;
+}
+.document-page .contact a { font-weight: 650; }
+
+@media (max-width: 850px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 570px) {
+    header, main { width: calc(100% - 2rem); }
+    .product-page .hero { padding-top: 2.6rem; }
+    .grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
