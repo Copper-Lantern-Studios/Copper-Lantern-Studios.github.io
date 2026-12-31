@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lantern Trace | Copper Lantern Studios</title>
-    <meta name="description" content="Lantern Trace is Copper Lantern’s industrial PLC data recorder and diagnostics platform, with Beckhoff, Siemens, and Allen-Bradley support.">
-    <meta name="keywords" content="Lantern Trace, PLC data recorder, industrial diagnostics, Beckhoff, Siemens, Allen-Bradley">
+    <meta name="description" content="Lantern Trace is a vendor-independent machine recording and forensic troubleshooting platform for machine builders, automation engineers, maintenance teams and system integrators.">
+    <meta name="keywords" content="Lantern Trace, machine data recorder, industrial diagnostics, PLC, robot, Beckhoff, Siemens, Allen-Bradley, Universal Robots, TCP">
     <link rel="canonical" href="https://copperlanternstudios.com/lantern-trace/">
 	
 	<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -15,7 +15,7 @@
 	<link rel="manifest" href="/site.webmanifest" />
 
     <meta property="og:title" content="Lantern Trace | Copper Lantern Studios">
-    <meta property="og:description" content="Industrial PLC data recording and diagnostics for investigating machine behavior and intermittent faults.">
+    <meta property="og:description" content="Vendor-independent machine recording and forensic troubleshooting for automated equipment.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://copperlanternstudios.com/lantern-trace/">
     <meta name="twitter:card" content="summary">
@@ -30,157 +30,186 @@
             "@type": "Organization",
             "name": "Copper Lantern Studios"
         },
-        "description": "Industrial PLC data recording and diagnostics for investigating machine behavior and intermittent faults."
+        "description": "Vendor-independent machine recording and forensic troubleshooting for automated equipment."
     }
     </script>
     <style>
         :root {
-            --background: #030405;
-            --panel: #0b0d0f;
-            --copper: #ab501c;
-            --text: #f3e7dc;
-            --muted: #a89586;
-            --border: #2b1a10;
+            color-scheme: dark;
+            --bg: #030405;
+            --panel: #101214;
+            --line: #32271f;
+            --copper: #e4a46f;
+            --strong: #f4e9dc;
+            --muted: #b8aaa0;
+            --green: #90c7a7;
         }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background:
-                radial-gradient(circle at top, rgba(171, 80, 28, 0.18), transparent 35%),
-                var(--background);
-            color: var(--text);
-            min-height: 100vh;
-            font-family: Georgia, serif;
-            line-height: 1.7;
-        }
-
-        header, main {
-            width: min(860px, calc(100% - 2rem));
-            margin: 0 auto;
-        }
-
-        header {
-            padding: 2rem 0 1rem;
-        }
-
-        .brand {
-            color: var(--copper);
-            text-transform: uppercase;
-            letter-spacing: 0.25em;
-            font-size: 0.85rem;
-            text-decoration: none;
-        }
-
-        main {
-            display: grid;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .hero,
-        section {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 2rem;
-        }
-
-        .eyebrow {
-            color: var(--copper);
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            font-size: 0.8rem;
-            margin-bottom: 0.75rem;
-        }
-
-        h1, h2 {
-            line-height: 1.15;
-            margin: 0 0 1rem;
-        }
-
-        h2 {
-            color: var(--copper);
-        }
-
-        p {
-            margin: 0 0 1rem;
-        }
-
-        ul {
-            margin: 0;
-            padding-left: 1.25rem;
-        }
-
-        a {
-            color: var(--copper);
-        }
-
-        a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
-        @media (max-width: 540px) { .hero, section { padding: 1.25rem; } .grid { grid-template-columns: 1fr; } }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1rem;
-        }
-
-        .card {
-            padding: 1rem;
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            background: rgba(255, 255, 255, 0.02);
-        }
-
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; color: var(--strong); background: radial-gradient(ellipse at 20% 0%, #21150e 0%, var(--bg) 35rem); font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+        header, main { width: min(1160px, calc(100% - 3rem)); margin: auto; }
+        header { padding: 1.7rem 0 0; }
+        .brand { color: var(--copper); text-transform: uppercase; letter-spacing: .23em; font: 600 .76rem/1.5 system-ui, sans-serif; text-decoration: none; }
+        a { color: var(--copper); }
+        a:focus-visible { outline: 2px solid var(--strong); outline-offset: 5px; }
+        h1, h2, h3, p, figure { margin: 0; }
+        h1, h2 { font-family: Georgia, serif; font-weight: 400; line-height: 1.13; letter-spacing: -.025em; }
+        h1 { font-size: clamp(2.65rem, 6vw, 5rem); max-width: 12ch; }
+        h2 { font-size: clamp(1.8rem, 3.7vw, 2.8rem); }
+        h3 { font-size: 1.15rem; line-height: 1.4; }
+        p { color: var(--muted); }
+        .product { color: var(--copper); font-weight: 700; font-size: 1rem; letter-spacing: .12em; text-transform: uppercase; }
+        .hero { display: grid; grid-template-columns: 1.02fr 1fr; gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; padding: clamp(3rem, 8vw, 6.5rem) 0 3rem; }
+        .hero-copy { display: grid; gap: 1.15rem; }
+        .lead { font-size: 1.08rem; max-width: 56ch; }
+        .actions { display: flex; flex-wrap: wrap; gap: .9rem 1.4rem; align-items: center; margin-top: .4rem; }
+        .button { display: inline-block; background: var(--copper); color: #21130a; font-weight: 740; padding: .78rem 1.15rem; border-radius: 6px; text-decoration: none; }
+        .button:hover { background: #f6b985; }
+        .text-link { font-weight: 600; text-underline-offset: .25em; }
+        .signal-example { padding: 1.25rem; background: linear-gradient(145deg, #171a1b, #0b0d0e); border: 1px solid #45352a; border-radius: 13px; box-shadow: 0 22px 60px #0008; min-width: 0; }
+        .example-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.15rem; }
+        .example-head strong { font-size: .95rem; }
+        .example-head span { font-size: .68rem; color: var(--muted); text-align: right; }
+        .chart { display: grid; grid-template-columns: minmax(5.3rem, 7.2rem) minmax(0,1fr); row-gap: .8rem; align-items: center; font-size: .76rem; }
+        .label { color: #d8cbc0; line-height: 1.3; padding-right: .35rem; }
+        .axis { font-size: .66rem; display: flex; justify-content: space-between; color: var(--muted); }
+        .track { height: 2.5rem; position: relative; border-bottom: 1px solid #52605a; background: repeating-linear-gradient(to right, #a9bec21b 0, #a9bec21b 1px, transparent 1px, transparent 25%); }
+        .track::after { content: ""; position: absolute; z-index: 2; top: 0; bottom: 0; left: 68%; border-left: 1px dashed #edac78; }
+        .pulse { position: absolute; left: var(--start); width: calc(var(--end) - var(--start)); bottom: 0; height: 72%; border: solid var(--green); border-width: 2px 2px 0; background: #90c7a714; }
+        .pulse.expected { border-color: #9ca9a8; border-style: dashed; background: transparent; opacity: .75; height: 55%; }
+        .pulse.late { border-color: var(--copper); background: #e4a46f1a; }
+        .pulse.stop { border-color: #f19a91; background: #f19a9119; }
+        .finding { margin-top: 1.15rem; border-left: 3px solid var(--copper); padding: .7rem .85rem; background: #e4a46f0d; border-radius: 0 4px 4px 0; }
+        .finding strong { color: var(--copper); display: block; font-size: .93rem; }
+        .finding p { font-size: .82rem; line-height: 1.5; }
+        .legend { display: flex; column-gap: 1rem; row-gap: .35rem; flex-wrap: wrap; font-size: .72rem; color: var(--muted); margin-top: .7rem; }
+        .legend i { display: inline-block; width: 1rem; border-top: 2px solid var(--green); vertical-align: middle; margin-right: .3rem; }
+        .legend .reference { border-top: 2px dashed #9ca9a8; }
+        .legend .late-key { border-color: var(--copper); }
+        .section { border-top: 1px solid var(--line); padding: clamp(2.4rem, 6vw, 4.6rem) 0; }
+        .section-heading { display: grid; gap: .65rem; margin-bottom: 1.8rem; }
+        .section-heading p { max-width: 68ch; }
+        .platforms { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 1px; border: 1px solid var(--line); background: var(--line); border-radius: 8px; overflow: hidden; margin-top: 1rem; }
+        .platform { padding: 1.15rem .9rem; background: #101214; overflow-wrap: anywhere; }
+        .platform strong, .platform span { display: block; }
+        .platform strong { font-size: 1rem; line-height: 1.35; }
+        .platform span { font-size: .82rem; color: var(--muted); line-height: 1.45; margin-top: .35rem; }
+        .compatibility { font-size: .9rem; margin-top: 1rem; max-width: 86ch; }
+        .audiences { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+        .audience { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: clamp(1.25rem,3vw,1.8rem); display: grid; gap: .65rem; align-content: start; }
+        .audience h3 { color: var(--copper); }
+        .audience .benefit { color: var(--strong); font-weight: 620; font-size: 1.02rem; }
+        .audience p { font-size: .94rem; }
+        .workflow { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.35rem; }
+        .step { border-top: 2px solid var(--copper); padding-top: 1rem; display: grid; gap: .6rem; align-content: start; }
+        .step p { font-size: .94rem; }
+        .deployment { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .deployment-copy { display: grid; gap: 1rem; align-content: start; }
+        .architecture { background: #0e1011; border: 1px solid var(--line); padding: 1.4rem; border-radius: 10px; display: grid; gap: .7rem; align-content: center; }
+        .node { border: 1px solid #4c3c30; border-radius: 6px; text-align: center; padding: .65rem .5rem; background: #191918; font-size: .9rem; font-weight: 650; }
+        .node small { font-weight: 400; color: var(--muted); display: block; }
+        .node.recorder { border-color: var(--copper); color: var(--copper); background: #271b12; }
+        .sources { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; }
+        .arrow { text-align: center; line-height: 1; color: var(--copper); font-size: 1.3rem; }
+        .features { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
+        .features li { display: grid; grid-template-columns: 1rem 1fr; gap: .55rem; font-size: .94rem; color: var(--muted); }
+        .features li::before { content: "✓"; color: var(--copper); }
+        .cta { padding: clamp(1.4rem,4vw,3rem); background: linear-gradient(120deg,#1e160f,#101214); border: 1px solid #553b27; border-radius: 12px; display: grid; gap: 1rem; margin: 1rem 0 3.5rem; }
+        .cta h2 { max-width: 22ch; }
+        .cta p { max-width: 70ch; }
+        .cta .actions { margin-top: .2rem; }
+        @media (max-width: 850px) { .hero { grid-template-columns: 1fr; gap: 2rem; } h1 { max-width: 15ch; } .signal-example { max-width: 670px; } .platforms { grid-template-columns: repeat(3,minmax(0,1fr)); } .deployment { grid-template-columns: 1fr; } }
+        @media (max-width: 570px) { header, main { width: calc(100% - 2rem); } .hero { padding-top: 2.6rem; } .platforms { grid-template-columns: repeat(2,minmax(0,1fr)); } .audiences, .workflow { grid-template-columns: 1fr; } .signal-example { padding: .9rem; } .chart { grid-template-columns: 5.2rem minmax(0,1fr); row-gap: .55rem; } .track { height: 2rem; } .example-head { flex-wrap: wrap; } .example-head span { text-align: left; } .architecture { padding: .9rem; } }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
     <link rel="stylesheet" href="/site-footer.css">
 </head>
 <body>
-    <header>
-        <a class="brand" href="/">Copper Lantern Studios</a>
-    </header>
+    <header><a class="brand" href="/">Copper Lantern Studios</a></header>
     <main>
         <section class="hero" aria-labelledby="trace-title">
-            <div class="eyebrow">Industrial recording &amp; diagnostics</div>
-            <h1 id="trace-title">Lantern Trace</h1>
-            <p><strong>Record what happened. Understand why.</strong></p>
-            <p>Lantern Trace is Copper Lantern’s industrial PLC data recorder and diagnostics platform. It captures selected machine signals so automation engineers, machine builders, and maintenance teams can investigate faults, understand machine behavior, and troubleshoot intermittent problems.</p>
-            <p>Connect to Beckhoff, Siemens, and Allen-Bradley systems, record the signals that matter, and review the sequence of events in a shared diagnostic workflow.</p>
-            <a href="mailto:support@copperlanternstudios.com?subject=Lantern%20Trace%20pilot%20inquiry">Discuss a pilot installation</a>
+            <div class="hero-copy">
+                <p class="product">Lantern Trace</p>
+                <h1 id="trace-title">The machine stopped. Find out why.</h1>
+                <p class="lead">Forensic troubleshooting for automated equipment. Record machine signals, reconstruct the sequence of events and compare behavior across repeated cycles — regardless of the equipment manufacturer, with a compatible data source.</p>
+                <p>Automation, illuminated.</p>
+                <div class="actions">
+                    <a class="button" href="mailto:support@copperlanternstudios.com?subject=Lantern%20Trace%20pilot%20inquiry">Discuss a pilot installation</a>
+                    <a class="text-link" href="#applications">Explore applications</a>
+                </div>
+            </div>
+            <figure class="signal-example" aria-labelledby="example-title">
+                <div class="example-head"><strong id="example-title">Reconstruct an intermittent fault</strong><span>Illustrative signal history</span></div>
+                <div class="chart" aria-hidden="true">
+                    <span></span><div class="axis"><span>0</span><span>250</span><span>500</span><span>750</span><span>1000 ms</span></div>
+                    <span class="label">Extend command</span><div class="track"><div class="pulse" style="--start:12%;--end:91%"></div></div>
+                    <span class="label">Position feedback</span><div class="track"><div class="pulse expected" style="--start:31%;--end:91%"></div><div class="pulse late" style="--start:79%;--end:91%"></div></div>
+                    <span class="label">Cycle timeout</span><div class="track"><div class="pulse stop" style="--start:68%;--end:100%"></div></div>
+                </div>
+                <div class="legend" aria-hidden="true"><span><i></i>Recorded signal</span><span><i class="reference"></i>Reference cycle</span><span><i class="late-key"></i>Late feedback</span></div>
+                <figcaption class="finding"><strong>Position feedback arrived after timeout.</strong><p>In this example the expected feedback comes at 310 ms, the timeout at 680 ms and the actual feedback at 790 ms. A timing comparison gives the engineer a concrete place to investigate.</p></figcaption>
+            </figure>
         </section>
-        <section>
-            <h2>From machine signals to evidence</h2>
-            <div class="grid">
-                <div class="card"><p><strong>Capture</strong></p><p>Select PLC variables and record their changes. Use interactive captures for an investigation or the separate Windows Recorder service for unattended recording.</p></div>
-                <div class="card"><p><strong>Review</strong></p><p>Inspect recorded signal traces and timestamps, compare state changes, and reconstruct the sequence around a machine fault.</p></div>
-                <div class="card"><p><strong>Investigate</strong></p><p>Save and reopen captures to revisit an incident and share evidence with the engineers responsible for the machine.</p></div>
+        <section class="section" aria-labelledby="connect-title">
+            <div class="section-heading">
+                <h2 id="connect-title">One diagnostic workflow. Different machines.</h2>
+                <p>Trace is hardware-agnostic at the recording and analysis layer. Compatible drivers and data sources translate machine observations into a common format, so recorded signals can be inspected in the same environment.</p>
+            </div>
+            <div class="platforms">
+                <div class="platform"><strong>Beckhoff</strong><span>TwinCAT / ADS</span></div>
+                <div class="platform"><strong>Siemens</strong><span>SIMATIC S7</span></div>
+                <div class="platform"><strong>Allen-Bradley</strong><span>CompactLogix / ControlLogix</span></div>
+                <div class="platform"><strong>Universal Robots</strong><span>UR10 / RTDE telemetry</span></div>
+                <div class="platform"><strong>Custom streams</strong><span>TCP byte streams / configurable decoding</span></div>
+            </div>
+            <p class="compatibility">These are examples, not a limit on the architecture. Other controllers, custom electronics and specialized machines can be recorded through compatible drivers or stream interfaces. Contact us to review your equipment, protocol, signal access and required capture rates.</p>
+        </section>
+        <section class="section" id="applications" aria-labelledby="audience-title">
+            <div class="section-heading">
+                <h2 id="audience-title">Built for the people behind the machine.</h2>
+                <p>From the first factory test to the next intermittent fault, a reliable machine history changes how teams investigate problems.</p>
+            </div>
+            <div class="audiences">
+                <article class="audience"><h3>Machine builders &amp; OEMs</h3><p class="benefit">Commission with evidence. Ship with confidence.</p><p>Record acceptance tests, compare repeated cycles against known-good behavior, identify timing deviations and retain evidence before a machine leaves your facility. Revisit customer-reported incidents without relying solely on a description of the fault.</p></article>
+                <article class="audience"><h3>Maintenance &amp; operations</h3><p class="benefit">Investigate intermittent faults after they happen.</p><p>Preserve the machine history around a stoppage, examine the order of events and distinguish a signal that did not change from a period when data was unavailable. Give your team evidence to narrow the investigation instead of waiting for the fault to return.</p></article>
+                <article class="audience"><h3>Automation &amp; controls engineers</h3><p class="benefit">See the sequence, not just the current state.</p><p>Inspect interlocks, sensor transitions, commands and feedback on a common timeline. Overlay repeated cycles to examine differences in timing and sequence without rewriting the original recorded observations.</p></article>
+                <article class="audience"><h3>System integrators &amp; reliability teams</h3><p class="benefit">Standardize troubleshooting across equipment.</p><p>Work with multiple controller families and compatible data sources in one diagnostic environment. Save and share captures to collaborate on complex problems, evaluate commissioning changes and investigate recurring issues.</p></article>
             </div>
         </section>
-        <section>
-            <h2>Supported PLC platforms</h2>
-            <div class="grid">
-                <div class="card"><p><strong>Beckhoff</strong></p><p>Connect to TwinCAT through ADS, browse variables, and capture selected signals using change notifications.</p></div>
-                <div class="card"><p><strong>Siemens</strong></p><p>Discover SIMATIC S7 controllers and poll configured Boolean bit addresses. Signal access depends on the controller configuration, address selection, and access settings.</p></div>
-                <div class="card"><p><strong>Allen-Bradley</strong></p><p>Connect to CompactLogix and ControlLogix systems through the Logix driver, browse tags, and record selected signals using polling and change detection.</p></div>
+        <section class="section" aria-labelledby="workflow-title">
+            <div class="section-heading"><h2 id="workflow-title">From machine signals to evidence.</h2><p>Designed for investigation rather than just collecting values.</p></div>
+            <div class="workflow">
+                <article class="step"><h3>Capture</h3><p>Select the machine signals that matter. Record during an engineering session or use the separate Windows Recorder service for unattended recording with supported acquisition configurations.</p></article>
+                <article class="step"><h3>Reconstruct</h3><p>Revisit an incident in the timeline. Follow signal changes, state transitions and timestamps to see how recorded events relate to each other.</p></article>
+                <article class="step"><h3>Compare</h3><p>Overlay repeated cycles, examine timing variations and review unusual behavior. Trace helps expose evidence; engineers use it to determine the cause.</p></article>
             </div>
-            <p>Controller access, supported data types, and capture rates vary by driver and configuration. Polled data does not guarantee PLC scan-level timing or capture of every transition. We can review your controller and diagnostic requirements as part of a pilot.</p>
         </section>
-        <section>
-            <h2>Recording beyond an engineering session</h2>
-            <p>The separate Lantern Trace Recorder runs as a Windows service, storing signal history and recording diagnostics locally. Configure the connection and signal selection in Trace, send them to the Recorder, and manage recording activity from the recorder rack.</p>
-            <p>Recorder availability and connection history help distinguish a quiet machine from a period when data was unavailable.</p>
+        <section class="section deployment" aria-labelledby="deployment-title">
+            <div class="deployment-copy">
+                <h2 id="deployment-title">Your machine. Your network. Your data.</h2>
+                <p>Use Trace interactively or deploy its separate Windows Recorder service to preserve machine history while your engineers are elsewhere.</p>
+                <ul class="features">
+                    <li>On-premises recording and review — no cloud service required.</li>
+                    <li>Read-only diagnostic acquisition; no machine-control commands in the recording workflow.</li>
+                    <li>Local history and connection diagnostics; persistent configurations for unattended operation.</li>
+                    <li>Acquire through compatible interfaces, then inspect selected machine signals in Trace.</li>
+                </ul>
+                <p class="compatibility">Access, supported data types, timing accuracy and continuous-recording options depend on the selected source and deployment configuration. Polled data does not guarantee capture of every transition or PLC scan-level timing.</p>
+            </div>
+            <div class="architecture" aria-label="Conceptual on-premises topology: PLCs, robots and custom streams feed compatible data interfaces, then Lantern Trace recording, then engineering review.">
+                <div class="sources"><div class="node">PLCs</div><div class="node">Robots</div><div class="node">Other data</div></div>
+                <div class="arrow" aria-hidden="true">↓</div>
+                <div class="node">Compatible drivers &amp; data interfaces</div>
+                <div class="arrow" aria-hidden="true">↓</div>
+                <div class="node recorder">Lantern Trace<small>Recording · Local history</small></div>
+                <div class="arrow" aria-hidden="true">↓</div>
+                <div class="node">Engineering review<small>Timeline · Cycle comparison · Investigation</small></div>
+            </div>
         </section>
-        <section>
-            <h2>Built for intermittent problems</h2>
-            <p>A machine can return to normal before an engineer reaches it. Trace preserves recorded signal changes so your team can examine the incident afterward, follow interlocks and sequence states, and compare the evidence with expected behavior.</p>
-        </section>
-        <section>
-            <h2>Bring your machine into focus</h2>
-            <p>Interested in a pilot installation or a technical discussion? Tell us your PLC platform, controller model, and the problem you want to investigate.</p>
-            <p><a href="mailto:support@copperlanternstudios.com?subject=Lantern%20Trace%20inquiry">support@copperlanternstudios.com</a></p>
+        <section class="cta" aria-labelledby="cta-title">
+            <h2 id="cta-title">Let's put your machine in focus.</h2>
+            <p>Tell us what you build or maintain, which controllers or communication interfaces you use, and what problem you want to investigate. We can discuss a targeted pilot using your equipment and diagnostic requirements.</p>
+            <div class="actions"><a class="button" href="mailto:support@copperlanternstudios.com?subject=Lantern%20Trace%20pilot%20inquiry">Discuss a pilot installation</a><a class="text-link" href="mailto:support@copperlanternstudios.com">support@copperlanternstudios.com</a></div>
         </section>
     </main>
     <footer class="site-footer">
